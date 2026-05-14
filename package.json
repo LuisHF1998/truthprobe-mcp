@@ -1,0 +1,41 @@
+{
+  "name": "truthprobe-mcp",
+  "version": "0.1.0",
+  "description": "TruthProbe MCP Server — AI transit provider monitor. Detects model swaps, tracks balance, alerts on issues.",
+  "type": "module",
+  "bin": {
+    "truthprobe-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "keywords": ["mcp", "truthprobe", "ai", "audit", "llm", "claude", "transit", "proxy", "model-context-protocol"],
+  "author": "TruthProbe <hello@truthprobe.com> (https://truthprobe.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LuisHF1998/truthprobe-mcp"
+  },
+  "homepage": "https://truthprobe.com/docs/mcp",
+  "bugs": {
+    "url": "https://github.com/LuisHF1998/truthprobe-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
