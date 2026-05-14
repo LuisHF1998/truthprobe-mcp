@@ -18,6 +18,10 @@
   Works with <b>Claude Code</b> · <b>Codex CLI</b> · <b>Cursor</b> · <b>Windsurf</b> · <b>Hermes Agents</b> · and all <a href="https://modelcontextprotocol.io/">MCP-compatible tools</a>
 </p>
 
+<p align="center">
+  <b>English</b> | <a href="./README_zh.md">中文</a>
+</p>
+
 ---
 
 ## The Problem
