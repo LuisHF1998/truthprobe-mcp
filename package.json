@@ -1,7 +1,7 @@
 {
   "name": "truthprobe-mcp",
   "version": "0.1.0",
-  "description": "TruthProbe MCP Server — AI transit provider monitor. Detects model swaps, tracks balance, alerts on issues.",
+  "description": "AI spending tracker & model verification for Claude Code, Cursor, Codex CLI, Windsurf. Know what your AI costs.",
   "type": "module",
   "bin": {
     "truthprobe-mcp": "./dist/index.js"
@@ -16,7 +16,7 @@
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js"
   },
-  "keywords": ["mcp", "truthprobe", "ai", "audit", "llm", "claude", "transit", "proxy", "model-context-protocol"],
+  "keywords": ["mcp", "ai", "spending", "cost", "tracker", "budget", "claude", "cursor", "codex", "windsurf", "audit", "llm", "finops", "model-context-protocol", "openai"],
   "author": "TruthProbe <hello@truthprobe.com> (https://truthprobe.com)",
   "license": "MIT",
   "repository": {

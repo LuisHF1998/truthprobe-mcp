@@ -5,7 +5,7 @@
 <h1 align="center">TruthProbe MCP Server</h1>
 
 <p align="center">
-  <strong>Is your AI provider honest? Find out without writing any code.</strong>
+  <strong>Know exactly what your AI costs — and whether you're getting what you pay for.</strong>
 </p>
 
 <p align="center">
@@ -24,19 +24,15 @@
 
 ---
 
-## The Problem
+## What it does
 
-You pay for `claude-opus-4-7`, but are you actually getting it? Many transit/relay API providers silently downgrade models — you pay premium prices for budget outputs. There's no way to tell from the response alone.
+TruthProbe is a free MCP server that runs inside your AI coding tool. It gives you:
 
-## The Solution
+- **Spending intelligence** — Real-time cost tracking, daily/weekly trends, anomaly alerts
+- **Budget protection** — Get warned when spending spikes 3x above your daily average
+- **Model verification** — Detects if transit providers silently downgrade your model
 
-TruthProbe runs inside your AI coding tool as an MCP server. It monitors every interaction and tells you:
-
-- **Are you getting what you paid for?** (model authenticity audit)
-- **How much are you actually spending?** (real-time cost tracking)
-- **Is your provider reliable?** (uptime monitoring & alerts)
-
-Zero code changes. Zero config. Just install and ask.
+Works whether you use official APIs (OpenAI, Anthropic, Google) or transit/relay providers.
 
 ## Quick Start
 
@@ -56,7 +52,7 @@ Add to your AI tool's MCP config:
 }
 ```
 
-That's it. Ask your AI: *"Is my provider honest?"*
+Done. Ask your AI: *"How much have I spent today?"*
 
 ### Where to add the config
 
@@ -68,7 +64,26 @@ That's it. Ask your AI: *"Is my provider honest?"*
 | Windsurf | Settings > MCP |
 | Codex CLI | `.codex/config.json` |
 
-TruthProbe auto-detects your provider from `OPENAI_BASE_URL` / `ANTHROPIC_BASE_URL` environment variables. No API key needed for the free tier.
+Auto-detects your provider from `OPENAI_BASE_URL` / `ANTHROPIC_BASE_URL`. No API key needed.
+
+## Use Cases
+
+### For everyone (official API or transit)
+
+| Problem | TruthProbe helps |
+|---------|-----------------|
+| "How much is Claude actually costing me?" | Real-time spend tracking by day/week/model |
+| "Something spiked my bill yesterday" | Auto-alerts on 3x spend anomalies |
+| "Which model am I burning most money on?" | Model distribution breakdown in reports |
+| "Is my API even working right now?" | Availability monitoring, pings every 5 min |
+
+### For transit/relay users (API2D, OpenRouter, CloseAI, etc.)
+
+| Problem | TruthProbe helps |
+|---------|-----------------|
+| "Am I actually getting Opus or is it Sonnet?" | Multi-signal model verification (85-97% accuracy) |
+| "Which transit provider is most trustworthy?" | Community-powered rankings by trust/speed/price |
+| "My provider seems slow lately" | Timing analysis + historical comparison |
 
 ## Features
 
@@ -76,63 +91,57 @@ TruthProbe auto-detects your provider from `OPENAI_BASE_URL` / `ANTHROPIC_BASE_U
 
 | Tool | What it does |
 |------|-------------|
-| `truthprobe_verify` | Sends a probe request and analyzes if the response matches the claimed model |
-| `truthprobe_status` | Shows provider trust score, uptime, and recent activity |
-| `truthprobe_balance` | Tracks spending: today / this week / remaining balance |
-| `truthprobe_report` | Full audit report with model distribution breakdown |
-| `truthprobe_ranking` | Compare transit providers by trust score, speed, and price |
+| `truthprobe_balance` | Spending tracker — today, this week, remaining, daily average |
+| `truthprobe_report` | Full report — model distribution, cost trends, anomalies |
+| `truthprobe_status` | Provider health — uptime, trust score, recent activity |
+| `truthprobe_verify` | Model verification — probe + multi-signal analysis |
+| `truthprobe_ranking` | Provider comparison — trust, speed, price rankings |
 
 ### Background Monitoring (automatic)
 
-TruthProbe continuously works in the background:
+Runs silently and alerts you when something needs attention:
 
-- Probes your provider every **30 minutes**
-- Pings for availability every **5 minutes**
-- Checks balance changes every **30 minutes**
-- **Alerts you proactively** if something goes wrong
-
-You'll get notified automatically about:
-- Suspected model substitution
-- Trust score drops below threshold
-- Spending spikes (3x your daily average)
-- Provider downtime
+- Balance checks every **30 minutes**
+- Availability pings every **5 minutes**
+- Model verification probes every **30 minutes**
+- **Proactive alerts** pushed to your AI tool:
+  - Spending spike (3x daily average)
+  - Provider downtime
+  - Trust score drop
+  - Suspected model substitution
 
 ### Natural Language
 
-No commands to memorize. Just talk naturally:
+No commands to memorize. Just ask:
 
 | You say | TruthProbe does |
 |---------|----------------|
-| "Is my provider honest?" | Runs a verification probe |
 | "How much have I spent today?" | Shows spending breakdown |
-| "Give me an audit report" | Generates full report with charts |
-| "Rank the providers" | Shows trust/price/speed comparison |
-| "我的中转站靠谱吗？" | Works in Chinese too |
-
-## How Detection Works
-
-Multi-signal analysis on each probe response:
-
-| Signal | Weight | Checks |
-|--------|--------|--------|
-| Text Analysis | 45% | Vocabulary depth, reasoning complexity, output patterns |
-| Timing Analysis | 40% | Token generation speed, TTFB, consistency with claimed model |
-| Metadata | 15% | API response headers, model field verification |
-
-Combined confidence score: **85-97% accuracy** for cross-tier substitution (e.g., Opus → Sonnet).
-
-Full methodology: [truthprobe.com/methodology](https://truthprobe.com/methodology)
-
-## Privacy & Security
-
-- All data stored **locally** at `~/.truthprobe/`
-- Your API keys **never leave your machine**
-- Zero telemetry, zero data upload
-- Fully open source — audit the code yourself
+| "Give me a weekly report" | Generates cost + trust trends |
+| "Is my provider honest?" | Runs model verification probe |
+| "Compare transit providers" | Shows trust/price/speed ranking |
+| "我今天花了多少？" | Works in Chinese too |
 
 ## Example Output
 
-When you ask "Is my provider honest?":
+Ask *"How much have I spent?"*:
+
+```
+┌─────────────────────────────────────────┐
+│ 💰 SPENDING SUMMARY                     │
+├─────────────────────────────────────────┤
+│ Today:       $4.82                      │
+│ This week:   $23.40                     │
+│ Daily avg:   $3.34                      │
+│ Trend:       ↑ 44% vs last week        │
+│                                         │
+│ Top model:   claude-sonnet-4-6 (63%)    │
+│ Provider:    OpenAI (direct)            │
+│ Status:      Normal                     │
+└─────────────────────────────────────────┘
+```
+
+Ask *"Is my provider honest?"* (transit users):
 
 ```
 ┌─────────────────────────────────────────┐
@@ -146,27 +155,46 @@ When you ask "Is my provider honest?":
 └─────────────────────────────────────────┘
 ```
 
+## How Detection Works
+
+For model verification, TruthProbe uses multi-signal analysis:
+
+| Signal | Weight | Checks |
+|--------|--------|--------|
+| Text Analysis | 45% | Vocabulary depth, reasoning complexity, output patterns |
+| Timing Analysis | 40% | Token generation speed, TTFB, model-specific signatures |
+| Metadata | 15% | API response headers, model field verification |
+
+**85-97% accuracy** for cross-tier substitution (Opus → Sonnet, GPT-4o → mini).
+
+Full methodology: [truthprobe.com/methodology](https://truthprobe.com/methodology)
+
+## Privacy & Security
+
+- All data stored **locally** at `~/.truthprobe/`
+- Your API keys **never leave your machine**
+- Zero telemetry, zero data upload
+- Fully open source — audit the code yourself
+
+## FAQ
+
+**Q: Does this slow down my requests?**
+A: No. Monitoring runs separately from your workflow. Zero latency impact.
+
+**Q: I use official APIs directly — is this useful?**
+A: Yes. Spending tracking, anomaly alerts, and budget visibility work with any provider. Model verification is a bonus for transit users.
+
+**Q: Is it free?**
+A: Yes. All 5 tools + background monitoring are free forever.
+
+**Q: What providers does it support?**
+A: Any OpenAI-compatible API. Official (OpenAI, Anthropic, Google) and transit (API2D, OpenRouter, CloseAI, etc.).
+
 ## Provider Rankings
 
 See how transit providers compare on trust, speed, and price:
 
 [truthprobe.com/ranking](https://truthprobe.com/ranking)
-
-Contribute your own data to improve community rankings — all anonymous, all opt-in.
-
-## FAQ
-
-**Q: Does this slow down my requests?**
-A: No. Probes run separately from your normal workflow. Zero latency impact.
-
-**Q: Does it work with official APIs (OpenAI, Anthropic directly)?**
-A: Yes — use it for spending tracking and anomaly alerts, even without transit providers.
-
-**Q: What if my provider is honest?**
-A: Great! You'll have a trust score to prove it. Peace of mind is valuable too.
-
-**Q: Is it free?**
-A: Yes. All 5 tools + background monitoring are free forever.
 
 ## Links
 
@@ -179,7 +207,7 @@ A: Yes. All 5 tools + background monitoring are free forever.
 
 ## Contributing
 
-Found a bug? Have a feature idea? Open an [issue](https://github.com/LuisHF1998/truthprobe-mcp/issues) or join the [discussion](https://github.com/LuisHF1998/truthprobe-mcp/discussions).
+Found a bug? Have a feature idea? See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 
